@@ -2,78 +2,82 @@
 
 import React, { useState } from "react";
 
+type Status = "idle" | "sending" | "sent" | "error";
+
 const SendEmailForm = () => {
-  const [isSending, setIsSending] = useState(false);
-  const [showLoader, setShowLoader] = useState(false);
+  const [status, setStatus] = useState<Status>("idle");
+  const isSending = status === "sending";
+
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setShowLoader(true);
-    setIsSending(true);
-    const formData = new FormData(event.currentTarget);
-    const formObject = Object.fromEntries(formData.entries());
+    const form = event.currentTarget;
+    const formObject = Object.fromEntries(new FormData(form).entries());
+    setStatus("sending");
+
     try {
       const response = await fetch("/api/sendEmail", {
-        method: "post",
+        method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify(formObject),
       });
-
-      if (response.status === 200) {
-        setShowLoader(false);
-        alert("Email sent successfully");
-        const form = event.target as HTMLFormElement;
-        form.reset();
-        setIsSending(false);
+      if (!response.ok) {
+        throw new Error(`Sending failed with status ${response.status}`);
       }
+      form.reset();
+      setStatus("sent");
     } catch (err) {
       console.error(err);
-      alert("Error, please try to submit the form again");
+      setStatus("error");
     }
   };
+
   return (
-    <>
-      <form
-        onSubmit={handleSubmit}
-        className="flex flex-col gap-3 items-start "
+    <form onSubmit={handleSubmit} className="space-y-4 text-sm font-medium">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label className="block">
+          Name
+          <input
+            type="text"
+            name="name"
+            autoComplete="name"
+            className="field"
+            required
+          />
+        </label>
+        <label className="block">
+          Your e-mail
+          <input
+            type="email"
+            name="email"
+            autoComplete="email"
+            className="field"
+            required
+          />
+        </label>
+      </div>
+      <label className="block">
+        Subject
+        <input type="text" name="subject" className="field" required />
+      </label>
+      <label className="block">
+        Message
+        <textarea name="content" rows={5} className="field" required />
+      </label>
+      <button
+        type="submit"
+        disabled={isSending}
+        className="btn btn-primary w-full text-base disabled:cursor-default disabled:opacity-60 sm:w-auto sm:px-10"
       >
-        <input
-          type="text"
-          name="subject"
-          placeholder="Subject"
-          className="block w-full py-2 px-5 rounded-md border-2 border-blue-800 dark:border-teal-300 text-black dark:text-white"
-          required
-        />
-        <input
-          type="text"
-          name="name"
-          placeholder="Name"
-          className="block w-full py-2 px-5 rounded-md border-2 border-blue-800 dark:border-teal-300 text-black dark:text-white"
-          required
-        />
-        <input
-          type="email"
-          name="email"
-          placeholder="Your e-mail"
-          className="block w-full py-2 px-5 rounded-md border-2 border-blue-800 dark:border-teal-300 text-black dark:text-white"
-          required
-        />
-        <textarea
-          name="content"
-          placeholder="Enter your message"
-          className="block w-full py-2 px-5 rounded-md border-2 border-blue-800 dark:border-teal-300 text-black dark:text-white"
-          required
-        ></textarea>
-        <input
-          disabled={isSending}
-          type="submit"
-          value="Send"
-          className={`${isSending ? "cursor-default" : "cursor-pointer"} block w-full py-2 px-5 rounded-md border-2 border-blue-800 dark:border-teal-300 text-black dark:text-white cursor-pointer`}
-        />
-      </form>
-      {showLoader && <div className="loader"></div>}
-    </>
+        {isSending ? "Sending…" : "Send"}
+      </button>
+      <p role="status" className="min-h-5">
+        {status === "sent" && "Email sent. Thank you, I'll get back to you."}
+        {status === "error" &&
+          "The email wasn't sent. Try again, or write to me directly at the address on this page."}
+      </p>
+    </form>
   );
 };
 

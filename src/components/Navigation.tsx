@@ -10,163 +10,72 @@ import { IoMdMail } from "react-icons/io";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 
+const links = [
+  { href: "/", label: "Homepage", Icon: FaHome },
+  { href: "/about", label: "About me", Icon: IoPerson },
+  { href: "/skills", label: "Skills", Icon: FaReact },
+  { href: "/projects", label: "Projects", Icon: GrProjects },
+  { href: "/contact", label: "Contact", Icon: IoMdMail },
+];
+
 const Navigation = () => {
-  const { theme, toggleTheme }: any = useThemeContext();
-  const [openMenu, setOpenMenu] = useState<boolean>(false);
+  const { theme, toggleTheme } = useThemeContext();
+  const [openMenu, setOpenMenu] = useState(false);
   const pathname = usePathname();
 
   return (
-    <>
-      <div
-        className={`flex items-start ${
-          openMenu ? "w-28" : "w-12"
-        } transition-all duration-300  verflow-hidden flex-col py-10 px-2 md:max-w-40 justify-between md:w-min md:px-5 relative border-r-2 border-slate-300`}
+    <div
+      className={`${
+        openMenu ? "w-36" : "w-14"
+      } flex shrink-0 flex-col gap-6 overflow-hidden border-r border-blue-800/15 bg-white/25 px-2 py-5 transition-[width] duration-300 dark:border-white/10 dark:bg-white/5 md:w-48 md:px-4 md:py-8`}
+    >
+      <button
+        type="button"
+        aria-label={openMenu ? "Close menu" : "Open menu"}
+        aria-expanded={openMenu}
+        className="w-10 rounded-md p-2 text-slate-900 dark:text-teal-300 md:hidden"
+        onClick={() => setOpenMenu((prevVal) => !prevVal)}
       >
-        <div
-          className="cursor-pointer md:hidden"
-          onClick={() => setOpenMenu((prevVal) => !prevVal)}
-        >
-          <GiHamburgerMenu size={25} className="dark:text-teal-300" />
-        </div>
-        <nav className="flex flex-col gap-3">
-          <Link
-            href="/"
-            title="Homepage"
-            className={`text-xs md:text-sm flex items-center ${
-              openMenu ? "justify-start" : "justify-center"
-            } md:justify-start gap-2`}
-          >
-            <FaHome
-              size={25}
-              className={`min-w-6 dark:text-teal-300 ${
-                pathname === "/" && "text-blue-800"
-              }`}
-            />{" "}
-            <span
-              className={`transition-all ${
-                openMenu ? "inline-block" : "hidden"
-              } md:inline-block dark:text-teal-300 ${
-                pathname === "/" && "text-blue-800 font-semibold"
+        <GiHamburgerMenu size={24} />
+      </button>
+
+      <nav className="flex flex-col gap-2">
+        {links.map(({ href, label, Icon }) => {
+          const active = pathname === href;
+          return (
+            <Link
+              key={href}
+              href={href}
+              aria-label={label}
+              aria-current={active ? "page" : undefined}
+              onClick={() => setOpenMenu(false)}
+              className={`flex items-center gap-3 whitespace-nowrap rounded-md p-2 text-sm transition-colors ${
+                active
+                  ? "bg-blue-800 font-semibold text-white dark:bg-teal-300 dark:text-black"
+                  : "text-slate-900 hover:bg-blue-800/10 dark:text-teal-300 dark:hover:bg-teal-300/10"
               }`}
             >
-              Homepage
-            </span>
-          </Link>
-          <Link
-            href="/about"
-            title="About me page"
-            className={`text-xs md:text-sm flex items-center ${
-              openMenu ? "justify-start" : "justify-center"
-            } md:justify-start gap-2`}
-          >
-            <IoPerson
-              size={25}
-              className={`min-w-6 dark:text-teal-300 ${
-                pathname.includes("about") && "text-blue-800"
-              }`}
-            />{" "}
-            <span
-              className={`transition-all ${
-                openMenu ? "inline-block" : "hidden"
-              } md:inline-block dark:text-teal-300 ${
-                pathname.includes("about") && "text-blue-800 font-semibold"
-              }`}
-            >
-              About me
-            </span>
-          </Link>
-          <Link
-            href="/skills"
-            title="Skills page"
-            className={`text-xs md:text-sm flex items-center ${
-              openMenu ? "justify-start" : "justify-center"
-            } md:justify-start gap-2`}
-          >
-            <FaReact
-              size={25}
-              className={`min-w-6 dark:text-teal-300 ${
-                pathname.includes("skills") && "text-blue-800"
-              }`}
-            />{" "}
-            <span
-              className={`transition-all ${
-                openMenu ? "inline-block" : "hidden"
-              } md:inline-block dark:text-teal-300 ${
-                pathname.includes("skills") && "text-blue-800 font-semibold"
-              }`}
-            >
-              Skills
-            </span>
-          </Link>
-          <Link
-            href="/projects"
-            title="Projects page"
-            className={`text-xs md:text-sm flex items-center ${
-              openMenu ? "justify-start" : "justify-center"
-            } md:justify-start gap-2`}
-          >
-            <GrProjects
-              size={25}
-              className={`min-w-6 dark:text-teal-300 ${
-                pathname.includes("projects") && "text-blue-800"
-              }`}
-            />{" "}
-            <span
-              className={`transition-all ${
-                openMenu ? "inline-block" : "hidden"
-              } md:inline-block dark:text-teal-300 ${
-                pathname.includes("projects") && "text-blue-800 font-semibold"
-              }`}
-            >
-              Projects
-            </span>
-          </Link>
-          <Link
-            href="/contact"
-            title="Contact page"
-            className={`text-xs md:text-sm flex items-center ${
-              openMenu ? "justify-start" : "justify-center"
-            } md:justify-start gap-2`}
-          >
-            <IoMdMail
-              size={25}
-              className={`min-w-6 dark:text-teal-300 ${
-                pathname.includes("contact") && "text-blue-800"
-              }`}
-            />{" "}
-            <span
-              className={`transition-all ${
-                openMenu ? "inline-block" : "hidden"
-              } md:inline-block dark:text-teal-300 ${
-                pathname.includes("contact") && "text-blue-800 font-semibold"
-              }`}
-            >
-              Contact
-            </span>
-          </Link>
-        </nav>
-        <div className="self-start md:self-center">
-          <span
-            className={`${
-              openMenu ? "visible" : "invisible"
-            } relative w-14 h-7 md:visible block`}
-            onClick={toggleTheme}
-          >
-            <span
-              className={`cursor-pointer transition-all absolute rounded-2xl top-0 right-0 left-0 bottom-0 ${
-                theme === "light" ? "bg-blue-500" : "bg-neutral-500"
-              } before:inline-block before:absolute before:w-5 before:h-5 ${
-                theme === "light" ? "before:left-1" : "before:left-8"
-              } before:bottom-1 ${
-                theme === "light"
-                  ? "before:bg-amber-300"
-                  : "before:bg-stone-100"
-              } before:rounded-full `}
-            ></span>
-          </span>
-        </div>
-      </div>
-    </>
+              {/* GrProjects draws with its own stroke, so force currentColor */}
+              <Icon size={24} className="shrink-0 [&_path]:stroke-current" />
+              <span className={`${openMenu ? "" : "hidden"} md:inline`}>
+                {label}
+              </span>
+            </Link>
+          );
+        })}
+      </nav>
+
+      <button
+        type="button"
+        role="switch"
+        aria-checked={theme === "dark"}
+        aria-label="Dark mode"
+        onClick={toggleTheme}
+        className="relative mt-auto h-6 w-10 shrink-0 rounded-full bg-blue-500 transition-colors dark:bg-neutral-500 md:h-7 md:w-14"
+      >
+        <span className="absolute left-1 top-1 h-4 w-4 rounded-full bg-amber-300 transition-transform dark:translate-x-4 dark:bg-stone-100 md:h-5 md:w-5 md:dark:translate-x-7" />
+      </button>
+    </div>
   );
 };
 

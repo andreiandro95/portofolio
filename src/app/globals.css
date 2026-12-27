@@ -1,32 +1,85 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* The site's palette. Tailwind 4 ships more saturated versions of these. */
+  --color-blue-500: #3b82f6;
+  --color-blue-800: #1e40af;
+  --color-blue-900: #1e3a8a;
+  --color-teal-200: #99f6e4;
+  --color-teal-300: #5eead4;
+  --color-amber-300: #fcd34d;
+
+  --background-image-background-dark: linear-gradient(
+    315deg,
+    #000000 0%,
+    #414141 74%
+  );
+  --background-image-background-light: linear-gradient(
+    95.2deg,
+    rgba(173, 252, 234, 1) 26.8%,
+    rgba(192, 229, 246, 1) 64%
+  );
+  --background-color-background-container-dark: #1b1b1b;
+  --background-color-background-container-light: rgb(200, 236, 252);
+  --background-color-background-card-dark: rgba(50, 50, 50, 0.9);
+  --background-color-background-card-light: rgba(228, 244, 255, 0.9);
+}
 
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+  color-scheme: light;
+  --scrollbar-thumb: rgb(30 64 175 / 0.35);
+}
+
+:root.dark {
+  color-scheme: dark;
+  --scrollbar-thumb: rgb(94 234 212 / 0.35);
 }
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--background-start-rgb) var(--background-start-rgb);
+  scrollbar-color: var(--scrollbar-thumb) transparent;
 }
 
-.loader {
-  border: 16px solid #f3f3f3; /* Light grey */
-  border-top: 16px solid rgb(30 64 175); /* Blue */
-  border-radius: 50%;
-  width: 120px;
-  height: 120px;
-  animation: spin 2s linear infinite;
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+@layer base {
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-blue-800 dark:outline-teal-300;
+  }
 }
 
-@keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+@layer components {
+  .page {
+    @apply min-w-0 grow overflow-y-auto p-4 text-slate-900 dark:text-neutral-100 sm:p-8 lg:p-12;
+  }
+
+  .page-title {
+    @apply mb-8 text-3xl font-extrabold tracking-tight text-blue-800 dark:text-teal-300 md:text-4xl;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border-2 border-blue-800 px-5 py-2 font-medium transition-colors dark:border-teal-300;
+  }
+
+  .btn-primary {
+    @apply bg-blue-800 text-white hover:border-blue-900 hover:bg-blue-900 dark:bg-teal-300 dark:text-black dark:hover:border-teal-200 dark:hover:bg-teal-200;
+  }
+
+  .btn-outline {
+    @apply hover:bg-blue-800 hover:text-white dark:hover:bg-teal-300 dark:hover:text-black;
+  }
+
+  .field {
+    @apply mt-1 block w-full rounded-md border-2 border-blue-800/40 bg-white/70 px-4 py-2 text-black transition-colors focus:border-blue-800 dark:border-teal-300/40 dark:bg-neutral-800 dark:text-white dark:focus:border-teal-300;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+  }
 }

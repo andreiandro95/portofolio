@@ -2,59 +2,73 @@ import { FaLinkedinIn, FaGithub, FaFile } from "react-icons/fa";
 import { FaLocationDot } from "react-icons/fa6";
 import { MdAlternateEmail } from "react-icons/md";
 import SendEmailForm from "./components/SendEmailForm";
-import DownloadCv from "./components/DownloadCv";
 
 export const dynamic = "force-dynamic";
 
+const rowClass = "flex items-center gap-3";
+const linkClass = `${rowClass} underline-offset-4 hover:text-blue-800 hover:underline dark:hover:text-teal-300`;
+const iconClass = "shrink-0 text-blue-800 dark:text-teal-300";
+
 export default function Page() {
   return (
-    <main className="relative p-2 md:p-5 w-full overflow-y-auto scroll-smooth">
-      <h3 className="text-sm mb-4 text-blue-800 dark:text-teal-300 font-extrabold lg:text-base">
-        Contact
-      </h3>
-      <div className="flex justify-between flex-col lg:flex-row gap-10">
-        <div className="grow">
-          <h5 className="text-sm mb-5 text-black dark:text-white font-bold">
-            Send an email
-          </h5>
+    <main className="page">
+      <h1 className="page-title">Contact</h1>
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-14">
+        <section>
+          <h2 className="mb-5 text-lg font-semibold">Send an email</h2>
           <SendEmailForm />
-        </div>
-        <div className="flex flex-col gap-5 justify-center">
-          <a
-            href="https://www.linkedin.com/in/andrei-andronachi-575923167/"
-            target="_blank"
-          >
-            <FaLinkedinIn
-              className="dark:text-white"
-              size={30}
-              title="Linkedin profile"
-            />
-          </a>
-          <a href="https://github.com/andreiandro95" target="_blank">
-            <FaGithub
-              className="dark:text-white"
-              size={30}
-              title="Github profile"
-            />
-          </a>
-          <span className="flex items-center gap-1 dark:text-white">
-            <FaLocationDot
-              className="dark:text-white"
-              size={30}
-              title="location"
-            />{" "}
-            Bucharest
-          </span>
-          <span className="flex items-center gap-1 dark:text-white">
-            <MdAlternateEmail
-              className="dark:text-white"
-              size={30}
-              title="E-mail address"
-            />{" "}
-            andrei.andronachi95@gmail.com
-          </span>
-          <DownloadCv />
-        </div>
+        </section>
+        <section>
+          <h2 className="mb-5 text-lg font-semibold">Find me</h2>
+          <ul className="space-y-5 text-sm md:text-base">
+            <li>
+              <a
+                className={linkClass}
+                href="mailto:andrei.andronachi95@gmail.com"
+              >
+                <MdAlternateEmail className={iconClass} size={24} aria-hidden />
+                <span className="min-w-0 break-words">
+                  andrei.andronachi95@gmail.com
+                </span>
+              </a>
+            </li>
+            <li>
+              <a
+                className={linkClass}
+                href="https://www.linkedin.com/in/andrei-andronachi-575923167/"
+                target="_blank"
+                rel="noopener"
+              >
+                <FaLinkedinIn className={iconClass} size={24} aria-hidden />
+                LinkedIn
+              </a>
+            </li>
+            <li>
+              <a
+                className={linkClass}
+                href="https://github.com/andreiandro95"
+                target="_blank"
+                rel="noopener"
+              >
+                <FaGithub className={iconClass} size={24} aria-hidden />
+                GitHub
+              </a>
+            </li>
+            <li className={rowClass}>
+              <FaLocationDot className={iconClass} size={24} aria-hidden />
+              Bucharest
+            </li>
+            <li>
+              <a
+                className="btn btn-outline mt-2"
+                href="/AndreiAndronachiCV.pdf"
+                download="cv_andrei_andronachi.pdf"
+              >
+                <FaFile aria-hidden /> Download CV
+              </a>
+            </li>
+          </ul>
+        </section>
       </div>
     </main>
   );

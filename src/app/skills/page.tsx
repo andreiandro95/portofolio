@@ -1,192 +1,154 @@
 import Image from "next/image";
+import type { IconType } from "react-icons";
+import {
+  SiChartdotjs,
+  SiClerk,
+  SiCloudinary,
+  SiFigma,
+  SiGooglemaps,
+  SiPostgresql,
+  SiPrisma,
+  SiRadixui,
+  SiReacthookform,
+  SiReacttable,
+  SiResend,
+  SiShadcnui,
+  SiXyflow,
+  SiZod,
+} from "react-icons/si";
+
+interface Skill {
+  name: string;
+  /** File name in /public/skills, without the extension. */
+  logo?: string;
+  /** The logo is too dark for the dark theme and needs brightening there. */
+  dim?: boolean;
+  /** Single-color icon, for skills without a logo file. */
+  Icon?: IconType;
+}
+
+const groups: { title: string; skills: Skill[] }[] = [
+  {
+    title: "Frontend",
+    skills: [
+      { name: "React", logo: "react" },
+      { name: "Next.js", logo: "next" },
+      { name: "TypeScript", logo: "ts" },
+      { name: "JavaScript (ES6+)", logo: "js" },
+      { name: "HTML5", logo: "html" },
+      { name: "CSS3", logo: "css" },
+      { name: "Tailwind CSS", logo: "tailwind" },
+      { name: "SCSS", logo: "sass" },
+      { name: "Bootstrap", logo: "bootstrap" },
+      { name: "jQuery", logo: "jquery", dim: true },
+    ],
+  },
+  {
+    title: "UI libraries",
+    skills: [
+      { name: "shadcn/ui", Icon: SiShadcnui },
+      { name: "Radix UI", Icon: SiRadixui },
+      { name: "TanStack Table", Icon: SiReacttable },
+      { name: "React Hook Form", Icon: SiReacthookform },
+      { name: "Zod", Icon: SiZod },
+      { name: "FullCalendar" },
+      { name: "React Flow", Icon: SiXyflow },
+      { name: "TipTap" },
+      { name: "Chart.js", Icon: SiChartdotjs },
+    ],
+  },
+  {
+    title: "Backend and data",
+    skills: [
+      { name: "PHP", logo: "php" },
+      { name: "MySQL", logo: "mysql", dim: true },
+      { name: "PostgreSQL", Icon: SiPostgresql },
+      { name: "Prisma ORM", Icon: SiPrisma },
+      { name: "REST APIs" },
+      { name: "NextAuth" },
+      { name: "Clerk", Icon: SiClerk },
+      { name: "Cron jobs" },
+    ],
+  },
+  {
+    title: "Integrations",
+    skills: [
+      { name: "OpenAI API" },
+      { name: "Google Maps", Icon: SiGooglemaps },
+      { name: "Resend", Icon: SiResend },
+      { name: "Nodemailer" },
+      { name: "React Email" },
+      { name: "Cloudinary", Icon: SiCloudinary },
+      { name: "pdf-lib" },
+      { name: "React PDF" },
+    ],
+  },
+  {
+    title: "CMS and e-commerce",
+    skills: [
+      { name: "Magento 1", logo: "magento" },
+      { name: "Magento 2", logo: "magento" },
+      { name: "WordPress", logo: "wordpress" },
+      { name: "bbPress" },
+      { name: "Custom modules and plugins" },
+    ],
+  },
+  {
+    title: "Tools and practices",
+    skills: [
+      { name: "Git", logo: "git" },
+      { name: "Figma", Icon: SiFigma },
+      { name: "Internationalization (next-intl)" },
+      { name: "SEO" },
+      { name: "Responsive design" },
+    ],
+  },
+];
 
 export default function Page() {
   return (
-    <main className="relative p-2 md:p-5 w-full">
-      <h3 className="text-sm mb-4 text-blue-800 dark:text-teal-300 font-extrabold lg:text-base">
-        Skills
-      </h3>
-      <div className="flex flex-wrap gap-4">
-        <div className="flex flex-col items-center justify-center">
-          <div className="flex items-center h-[96px]">
-            <Image
-              src={"/skills/html.svg"}
-              width={96}
-              height={96}
-              alt="html logo"
-              className="lg:grayscale hover:filter-none transition-all"
-            ></Image>
-          </div>
-          <p className="text-base mt-2 dark:text-white">HTML</p>
-        </div>
-        <div className="flex flex-col items-center justify-center">
-          <div className="flex items-center h-[96px]">
-            <Image
-              src={"/skills/css.svg"}
-              width={96}
-              height={96}
-              alt="css logo"
-              className="lg:grayscale hover:filter-none transition-all"
-            ></Image>
-          </div>
-          <p className="text-base mt-2 dark:text-white">CSS</p>
-        </div>
-        <div className="flex flex-col items-center justify-center">
-          <div className="flex items-center h-[96px]">
-            <Image
-              src={"/skills/sass.svg"}
-              width={96}
-              height={96}
-              alt="sass logo"
-              className="lg:grayscale hover:filter-none transition-all"
-            ></Image>
-          </div>
-          <p className="text-base mt-2 dark:text-white">Sass</p>
-        </div>
-        <div className="flex flex-col items-center justify-center">
-          <div className="flex items-center h-[96px]">
-            <Image
-              src={"/skills/bootstrap.svg"}
-              width={96}
-              height={96}
-              alt="bootstrap logo"
-              className="lg:grayscale hover:filter-none transition-all"
-            ></Image>
-          </div>
-          <p className="text-base mt-2 dark:text-white">Bootstrap</p>
-        </div>
-        <div className="flex flex-col items-center justify-center">
-          <div className="flex items-center h-[96px]">
-            <Image
-              src={"/skills/tailwind.svg"}
-              width={96}
-              height={96}
-              alt="tailwind logo"
-              className="lg:grayscale hover:filter-none transition-all"
-            ></Image>
-          </div>
-          <p className="text-base mt-2 dark:text-white">Tailwind</p>
-        </div>
-        <div className="flex flex-col items-center justify-center">
-          <div className="flex items-center h-[96px]">
-            <Image
-              src={"/skills/js.svg"}
-              width={96}
-              height={96}
-              alt="javascript logo"
-              className="lg:grayscale hover:filter-none transition-all"
-            ></Image>
-          </div>
-          <p className="text-base mt-2 dark:text-white">Javascript</p>
-        </div>
-        <div className="flex flex-col items-center justify-center">
-          <div className="flex items-center h-[96px]">
-            <Image
-              src={"/skills/ts.svg"}
-              width={96}
-              height={96}
-              alt="javascript logo"
-              className="lg:grayscale hover:filter-none transition-all"
-            ></Image>
-          </div>
-          <p className="text-base mt-2 dark:text-white">Typescript</p>
-        </div>
-        <div className="flex flex-col items-center justify-center">
-          <div className="flex items-center h-[96px]">
-            <Image
-              src={"/skills/jquery.svg"}
-              width={96}
-              height={96}
-              alt="jquery logo"
-              className="lg:grayscale hover:filter-none transition-all"
-            ></Image>
-          </div>
-          <p className="text-base mt-2 dark:text-white">Jquery</p>
-        </div>
-        <div className="flex flex-col items-center justify-center">
-          <div className="flex items-center h-[96px]">
-            <Image
-              src={"/skills/react.svg"}
-              width={96}
-              height={96}
-              alt="react logo"
-              className="lg:grayscale hover:filter-none transition-all"
-            ></Image>
-          </div>
-          <p className="text-base mt-2 dark:text-white">React Js</p>
-        </div>
-        <div className="flex flex-col items-center justify-center">
-          <div className="flex items-center h-[96px]">
-            <Image
-              src={"/skills/next.svg"}
-              width={96}
-              height={96}
-              alt="next logo"
-              className="lg:grayscale hover:filter-none transition-all"
-            ></Image>
-          </div>
-          <p className="text-base mt-2 dark:text-white">Next Js</p>
-        </div>
-        <div className="flex flex-col items-center justify-center">
-          <div className="flex items-center h-[96px]">
-            <Image
-              src={"/skills/php.svg"}
-              width={96}
-              height={96}
-              alt="php logo"
-              className="lg:grayscale hover:filter-none transition-all"
-            ></Image>
-          </div>
-          <p className="text-base mt-2 dark:text-white">PHP</p>
-        </div>
-        <div className="flex flex-col items-center justify-center">
-          <div className="flex items-center h-[96px]">
-            <Image
-              src={"/skills/mysql.svg"}
-              width={96}
-              height={96}
-              alt="mysql logo"
-              className="lg:grayscale hover:filter-none transition-all"
-            ></Image>
-          </div>
-          <p className="text-base mt-2 dark:text-white">MySql</p>
-        </div>
-        <div className="flex flex-col items-center justify-center">
-          <div className="flex items-center h-[96px]">
-            <Image
-              src={"/skills/magento.svg"}
-              width={96}
-              height={96}
-              alt="magento logo"
-              className="lg:grayscale hover:filter-none transition-all"
-            ></Image>
-          </div>
-          <p className="text-base mt-2 dark:text-white">Magento 1&2</p>
-        </div>
-        <div className="flex flex-col items-center justify-center">
-          <div className="flex items-center h-[96px]">
-            <Image
-              src={"/skills/wordpress.svg"}
-              width={96}
-              height={96}
-              alt="wordpress logo"
-              className="lg:grayscale hover:filter-none transition-all"
-            ></Image>
-          </div>
-          <p className="text-base mt-2 dark:text-white">Wordpress</p>
-        </div>
-        <div className="flex flex-col items-center justify-center">
-          <div className="flex items-center h-[96px]">
-            <Image
-              src={"/skills/git.svg"}
-              width={96}
-              height={96}
-              alt="git logo"
-              className="lg:grayscale hover:filter-none transition-all"
-            ></Image>
-          </div>
-          <p className="text-base mt-2 dark:text-white">Git</p>
-        </div>
+    <main className="page">
+      <h1 className="page-title">Skills</h1>
+      <div className="space-y-8">
+        {groups.map(({ title, skills }) => (
+          <section
+            key={title}
+            className="grid gap-3 xl:grid-cols-[11rem_minmax(0,1fr)] xl:gap-6"
+          >
+            <h2 className="text-lg font-semibold xl:pt-1.5 xl:text-base">
+              {title}
+            </h2>
+            <ul className="flex flex-wrap gap-2">
+              {skills.map(({ name, logo, dim, Icon }) => (
+                <li
+                  key={name}
+                  className="flex min-h-10 items-center gap-2 rounded-md bg-background-card-light px-3 py-1.5 text-sm dark:bg-background-card-dark"
+                >
+                  {logo && (
+                    <Image
+                      src={`/skills/${logo}.svg`}
+                      width={24}
+                      height={24}
+                      alt=""
+                      loading="eager"
+                      className={`h-6 w-6 object-contain ${
+                        dim ? "dark:brightness-150" : ""
+                      }`}
+                    />
+                  )}
+                  {Icon && (
+                    <Icon
+                      size={18}
+                      aria-hidden
+                      className="shrink-0 text-blue-800 dark:text-teal-300"
+                    />
+                  )}
+                  {name}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
       </div>
     </main>
   );

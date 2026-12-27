@@ -4,12 +4,32 @@ import "./globals.css";
 import { ThemeProvider } from "@/context/ThemeContext";
 import Navigation from "@/components/Navigation";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin", "latin-ext"] });
 
+const title = "Andrei Andronachi, web developer";
+const description =
+  "Portfolio of Andrei Andronachi, a full stack web developer with a frontend focus, based in Bucharest. Next.js, React, TypeScript, Magento and WordPress.";
+
+// The share image comes from opengraph-image.png in this folder.
 export const metadata: Metadata = {
-  title: "Andrei Andronachi",
-  description: "Andrei Andronachi's portofolio",
+  metadataBase: new URL("https://portofolio-sandy-five.vercel.app"),
+  title,
+  description,
+  openGraph: {
+    type: "website",
+    siteName: "Andrei Andronachi",
+    locale: "en_US",
+    title,
+    description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+  },
 };
+
+const themeScript = `try{if(localStorage.getItem("theme")==="dark")document.documentElement.classList.add("dark")}catch{}`;
 
 export default function RootLayout({
   children,
@@ -17,12 +37,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body
-        className={`${inter.className} relative shadow-md bg-background-light bg-no-repeat bg-cover min-h-dvh dark:bg-background-dark`}
+        className={`${inter.className} flex h-dvh items-center justify-center bg-background-light bg-cover bg-no-repeat dark:bg-background-dark`}
       >
         <ThemeProvider>
-          <div className="flex absolute left-0 right-0 top-0 bottom-0 m-auto h-[95%] w-[95%] md:h-min md:w-min md:min-w-[80%] md:min-h-[80%] md:max-w-[90%] md:max-h-[90%] shadow-md bg-background-container-light dark:bg-background-container-dark">
+          <div className="flex h-[96dvh] w-[95%] overflow-hidden rounded-2xl bg-background-container-light shadow-2xl shadow-blue-900/20 dark:bg-background-container-dark dark:shadow-black/60 md:h-[84dvh] md:w-[88%] md:max-w-7xl">
             <Navigation />
             {children}
           </div>
